@@ -2,65 +2,88 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0b6b4f">
+<meta name="theme-color" content="#eaf0ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1517" media="(prefers-color-scheme: dark)">
 <title>Casa</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icona-192.png">
 <link rel="apple-touch-icon" href="icona-192.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10191c);--ink:light-dark(#13242a,#edf4f3);--soft:light-dark(#4b5e64,#aabcc0);--line:light-dark(#cfd9db,#33464b);--sun:light-dark(#ffcc3e,#6b4e00);--sky:light-dark(#cdeaf8,#123f55);--on:light-dark(#0b6b4f,#2fa57f)}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,Roboto,sans-serif}body.fuori{background:#0b6b4f}
-section{padding:20px max(16px,calc(50vw - 270px))}h1,h2,h3,p{margin:0}h1{font-size:19px;font-weight:600}h2{font-size:22px;margin-bottom:6px}h3{font-size:18px;font-weight:600}
-small{font-size:15px;color:var(--soft)}button,input{font:inherit;min-height:48px;padding:8px 16px;border-radius:12px}
-button{font-weight:600;color:inherit;border:2px solid currentColor;background:none;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #e2572b;outline-offset:3px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
-.gate{background:#0b6b4f;color:#fff}.gate form{display:grid;gap:14px;margin:18px 0}.gate form input,.gate form button:not(.piano){width:100%;min-height:60px;border:0;background:#fff;color:#0b6b4f}#pin{text-align:center;font-size:26px;letter-spacing:.3em}#msg{min-height:24px;color:#d3eae2}
-#gate{position:relative;overflow:hidden;width:100%;min-height:118px;margin:14px 0 10px;background:#fff;color:#0b6b4f;border:0;border-radius:18px;font-size:27px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
-#gate i{position:absolute;inset:0;background:#a9dcc8;transform:scaleX(0);transform-origin:left}#gate.hold i{transform:scaleX(1);transition:transform 1s linear}#gate span{position:relative}
-.sun{background:var(--sun)}.sun .row{border-color:#0003}.sun b{font-size:26px;white-space:nowrap}.big{font-size:46px;font-weight:700;line-height:1.05}
-.sw{width:64px;min-height:38px;flex:none;border-radius:19px;padding:0;position:relative;border-color:var(--soft)}.sw::after{content:"";position:absolute;top:5px;left:5px;width:24px;height:24px;border-radius:50%;background:var(--soft);transition:left .15s}
-.sw[aria-checked=true]{background:var(--on);border-color:var(--on)}.sw[aria-checked=true]::after{left:31px;background:#fff}
-.sky{background:var(--sky)}.sky small{color:inherit}.sky .row{border-color:#0003;display:block;margin-top:14px}.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}.btns output{font-size:26px;font-weight:700;min-width:62px;text-align:center}
-[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-summary{padding:12px 0;cursor:pointer;font-weight:600}.piano{border:0;font-weight:400;font-size:16px;text-decoration:underline;padding-left:0}
-#toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:520px;margin:auto;background:#13242a;color:#fff;padding:14px 18px;border-radius:12px;text-align:center;border:1px solid #fff4}
+:root{color-scheme:light dark;--bg:light-dark(#eaf0ef,#0d1517);--card:light-dark(#fff,#182428);--ink:light-dark(#13242a,#eef5f4);--soft:light-dark(#53666c,#a3b6bb);--line:light-dark(#dde6e6,#2a3a3f);--well:light-dark(#eef3f3,#223238);--sun:light-dark(#ffcc3e,#ffcc3e);--green:#0b6b4f;--caldo:light-dark(#c2410c,#ff9a5c);--freddo:light-dark(#0b6aa8,#6cc4f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 system-ui,Roboto,sans-serif}
+h1,h2,h3,p{margin:0}h1{font-size:28px;font-weight:700;letter-spacing:-.02em}h2{font-size:18px;font-weight:650;margin:26px 4px 12px}
+button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;font-weight:600}button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid #e2572b;outline-offset:3px}svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:520px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(112px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}.soft{color:var(--soft)}
+.card{background:var(--card);border-radius:26px;padding:18px}
+form{display:grid;gap:14px;margin-top:16px}form input{width:100%;min-height:58px;border-radius:16px;border:2px solid var(--line);background:var(--card);padding:10px 16px}#pin{text-align:center;font-size:26px;letter-spacing:.3em}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:18px;background:var(--green);color:#fff;font-size:18px}.link{min-height:48px;color:var(--soft);text-decoration:underline;font-weight:400}
+#gate{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;width:100%;min-height:112px;padding:18px;border-radius:26px;background:var(--green);color:#fff;text-align:left;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+#gate i{position:absolute;inset:0;background:#17946f;transform:scaleX(0);transform-origin:left}#gate.hold i{transform:scaleX(1);transition:transform 1s linear}#gate>:not(i){position:relative}
+#gate b{display:block;font-size:24px;letter-spacing:-.01em}#gate small{font-size:15px;color:#d3eae2;font-weight:400}#gate .ico{background:#fff;color:var(--green);width:60px;height:60px}#gate .ico svg{width:32px;height:32px}
+.ico{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--well);flex:none}
+.en{display:flex;align-items:center;gap:16px;margin-top:12px;background:var(--sun);color:#13242a}.en .ico{background:#13242a;color:var(--sun)}.en b{font-size:32px;letter-spacing:-.02em;line-height:1.1;display:block}
+.en.via{background:#bfe8d3}.en.via .ico{color:#bfe8d3}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:148px;padding:16px;border-radius:26px;background:var(--card);text-align:left}.tile b{display:block;font-size:17px;line-height:1.2}.tile small{font-size:14px;color:var(--soft);font-weight:400}
+.tile .r{display:flex;justify-content:space-between;align-items:center}.tile.on{background:var(--sun);color:#13242a}.tile.on small{color:#4f3d00}.tile.on .ico{background:#13242a;color:var(--sun)}.tile strong{font-size:28px;letter-spacing:-.02em;line-height:1.1;display:block}
+.pill{font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px;background:var(--well)}.on .pill{background:#13242a;color:#fff}
+.lista{padding:4px 18px}.lista>div{display:flex;align-items:center;gap:14px;padding:14px 0}.lista>div+div{border-top:1px solid var(--line)}.lista p{flex:1}.lista b{display:block}.lista small{font-size:14px;color:var(--soft)}
+.clima{--c:var(--caldo);text-align:center;margin-top:12px}.clima.f{--c:var(--freddo)}.clima h3{font-size:19px;text-align:left}.clima .stato{text-align:left;font-size:14px;color:var(--soft)}
+.dial{position:relative;width:236px;margin:14px auto -26px}.dial svg{width:100%;height:auto;stroke-width:9}.dial .g{stroke:var(--line)}.dial .v{stroke:var(--c);transition:stroke-dashoffset .2s}.dial output{position:absolute;inset:0;display:grid;place-items:center;font-size:66px;font-weight:700;letter-spacing:-.04em;padding-left:14px}
+.pm{display:flex;justify-content:space-between;align-items:center;max-width:260px;margin:0 auto 18px}.tondo{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--well)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:18px;background:var(--well);margin-bottom:12px}.seg button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:15px}.seg [aria-pressed=true]{background:var(--card);color:var(--c)}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:10px}.due button{min-height:58px;border-radius:18px;font-size:17px;background:var(--well)}.due .si{background:var(--c);color:light-dark(#fff,#13242a)}
+.tv{display:grid;gap:18px;justify-items:center;padding:22px 18px}.tv .r{display:flex;justify-content:space-between;width:100%;max-width:300px}.pow{background:#b3121d;color:#fff}
+.pad{position:relative;width:216px;height:216px;border-radius:50%;background:var(--well)}.pad button{position:absolute;display:grid;place-items:center;width:64px;height:64px}.pad .ok{inset:68px;width:80px;height:80px;border-radius:50%;background:var(--card);font-size:18px}
+.bil{display:grid;justify-items:center;border-radius:31px;background:var(--well);width:74px}.bil button{display:grid;place-items:center;width:74px;height:62px}.bil span{font-size:13px;color:var(--soft)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}nav div{display:grid;grid-template-columns:repeat(4,1fr);max-width:520px;margin:auto}
+nav button{display:grid;justify-items:center;gap:3px;font-size:13px;color:var(--soft);min-height:56px}nav span{display:grid;place-items:center;width:62px;height:32px;border-radius:16px}nav [aria-current]{color:var(--ink)}nav [aria-current] span{background:var(--sun);color:#13242a}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));max-width:488px;margin:auto;background:#13242a;color:#fff;padding:14px 18px;border-radius:18px;text-align:center;border:1px solid #ffffff30}
+dialog{border:0;border-radius:26px;padding:24px;width:min(400px,88vw);background:var(--card);color:var(--ink)}dialog::backdrop{background:#0009}dialog p{margin:8px 0 20px}
+#att{margin-top:12px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<section class="gate"><h1 id="chi">Casa</h1>
-<form id="flink" hidden><label for="link">Incolla qui il tuo link personale</label><input id="link" type="url" autocomplete="off" required><button>Continua</button></form>
-<form id="fpin" hidden><label for="pin">Il tuo PIN, solo per questa volta</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" required><button id="entra">Entra</button><button type="button" class="piano" id="altro">Usa un altro link</button></form>
-<button id="gate" hidden><i></i><span>Apri cancello</span></button>
-<p id="msg" role="status"></p></section>
-<main id="casa" hidden>
-<section id="att"><small id="attmsg">Leggo i dispositivi…</small></section>
-<div id="tutto" hidden>
-<section class="sun"><h2>Energia adesso</h2><div id="en"></div></section>
-<section><h2>Luci e prese</h2><div id="luci"></div></section>
-<section class="sky"><h2>Clima</h2><p class="big" id="temp"></p><small id="umid"></small>
-<div class="row"><h3 id="daikin-n"></h3><small id="daikin-s"></small>
-<div class="btns"><button data-k="daikin" data-m="1">Caldo</button><button data-k="daikin" data-m="0">Freddo</button></div>
-<div class="btns"><button data-k="daikin" data-g="-1" aria-label="Meno un grado">−</button><output id="daikin-t"></output><button data-k="daikin" data-g="1" aria-label="Più un grado">+</button></div>
-<div class="btns"><button data-d="daikin" data-c="on">Accendi / invia</button><button data-d="daikin" data-c="off">Spegni</button></div></div></section>
-<section><h2 id="tn"></h2><small>Comando a infrarossi: lo stato non si può leggere.</small>
-<div class="btns"><button data-d="tv" data-c="accendi">Accendi / spegni</button><button data-d="tv" data-c="volmeno" aria-label="Volume giù">Vol −</button><button data-d="tv" data-c="volpiu" aria-label="Volume su">Vol +</button><button data-d="tv" data-c="muto">Muto</button></div>
-<details><summary>Altri tasti</summary><div class="btns"><button data-d="tv" data-c="canmeno">Can −</button><button data-d="tv" data-c="canpiu">Can +</button><button data-d="tv" data-c="home">Home</button><button data-d="tv" data-c="indietro">Indietro</button></div>
-<div class="btns"><button data-d="tv" data-c="sinistra" aria-label="Sinistra">←</button><button data-d="tv" data-c="su" aria-label="Su">↑</button><button data-d="tv" data-c="giu" aria-label="Giù">↓</button><button data-d="tv" data-c="destra" aria-label="Destra">→</button><button data-d="tv" data-c="ok">OK</button></div></details></section>
-<section><h2>Solo controllo</h2><small>Da qui non si possono spegnere, per sicurezza.</small><div id="contr" style="margin-top:8px"></div></section>
-<section class="sky" id="mare"><h2 id="mn"></h2><p class="big" id="mt"></p><small id="mu"></small>
-<div class="row"><h3 id="baxi-n"></h3><small id="baxi-s"></small>
-<div class="btns"><button data-k="baxi" data-m="1">Caldo</button><button data-k="baxi" data-m="0">Freddo</button></div>
-<div class="btns"><button data-k="baxi" data-g="-1" aria-label="Meno un grado">−</button><output id="baxi-t"></output><button data-k="baxi" data-g="1" aria-label="Più un grado">+</button></div>
-<div class="btns"><button data-d="baxi" data-c="on">Accendi / invia</button><button data-d="baxi" data-c="off">Spegni</button></div></div></section>
+<main>
+<div class="top"><div><p class="soft" id="oggi"></p><h1 id="chi">Casa</h1></div></div>
+<form id="flink" hidden><label for="link">Incolla qui il tuo link personale</label><input id="link" type="url" autocomplete="off" required><button class="big">Continua</button></form>
+<form id="fpin" hidden><label for="pin">Il tuo PIN, solo per questa volta</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" required><button class="big" id="entra">Entra</button><button type="button" class="link" id="altro">Usa un altro link</button></form>
+<p id="errore" role="alert"></p>
+<div id="casa" hidden>
+<div class="card" id="att"><p id="attmsg" role="status">Leggo i dispositivi…</p></div>
+<section data-p="casa">
+<button id="gate"><i></i><span class="ico"><svg><use href="#i-cancello"/></svg></span><span><b>Apri cancello</b><small id="msg" role="status"></small></span></button>
+<div class="tutto" hidden><div class="card en" id="en"></div><h2>Luci e prese</h2><div class="grid" id="luci"></div><h2>Sotto controllo</h2><div class="card lista" id="contr"></div></div>
+<p style="text-align:center;margin-top:20px"><small id="inst" class="soft" hidden>Per avere l'icona: tre puntini in alto, poi "Installa".<br></small><button class="link" id="esci">Dimentica questo telefono</button></p>
+</section>
+<section data-p="clima" hidden><div class="tutto" hidden><div class="grid" id="aria"></div><div id="k-daikin"></div></div></section>
+<section data-p="tv" hidden><div class="tutto" hidden><div class="card tv">
+<div class="r"><button class="tondo pow" data-d="tv" data-c="accendi" aria-label="Accendi o spegni"><svg><use href="#i-power"/></svg></button><button class="tondo" data-d="tv" data-c="muto" aria-label="Muto"><svg><use href="#i-muto"/></svg></button></div>
+<div class="pad"><button style="left:76px;top:4px" data-d="tv" data-c="su" aria-label="Su"><svg><path d="M6 16l7-7 7 7"/></svg></button><button style="left:76px;bottom:4px" data-d="tv" data-c="giu" aria-label="Giù"><svg><path d="M6 10l7 7 7-7"/></svg></button><button style="left:4px;top:76px" data-d="tv" data-c="sinistra" aria-label="Sinistra"><svg><path d="M16 6l-7 7 7 7"/></svg></button><button style="right:4px;top:76px" data-d="tv" data-c="destra" aria-label="Destra"><svg><path d="M10 6l7 7-7 7"/></svg></button><button class="ok" data-d="tv" data-c="ok">OK</button></div>
+<div class="r" style="align-items:center"><div class="bil"><button data-d="tv" data-c="volpiu" aria-label="Volume su"><svg><use href="#i-piu"/></svg></button><span>Volume</span><button data-d="tv" data-c="volmeno" aria-label="Volume giù"><svg><use href="#i-meno"/></svg></button></div>
+<div style="display:grid;gap:14px"><button class="tondo" data-d="tv" data-c="home" aria-label="Home"><svg><use href="#i-casa"/></svg></button><button class="tondo" data-d="tv" data-c="indietro" aria-label="Indietro"><svg><path d="M10 6L4 12l6 6M4 12h11a6 6 0 0 1 6 6v2"/></svg></button></div>
+<div class="bil"><button data-d="tv" data-c="canpiu" aria-label="Canale su"><svg><use href="#i-piu"/></svg></button><span>Canale</span><button data-d="tv" data-c="canmeno" aria-label="Canale giù"><svg><use href="#i-meno"/></svg></button></div></div>
+</div></div></section>
+<section data-p="mare" hidden><div class="tutto" hidden><div class="grid" id="mare"></div><div id="k-baxi"></div></div></section>
 </div>
-<section style="border-top:1px solid var(--line)"><small id="inst" hidden>Per avere l'icona: tre puntini in alto, poi "Installa".</small><button class="piano" id="esci">Dimentica questo telefono</button></section>
 </main>
+<nav id="nav" hidden><div><button data-n="casa"><span><svg><use href="#i-casa"/></svg></span>Casa</button><button data-n="clima"><span><svg><use href="#i-temp"/></svg></span>Clima</button><button data-n="tv"><span><svg><use href="#i-tv"/></svg></span>TV</button><button data-n="mare"><span><svg><use href="#i-onde"/></svg></span><em id="nm" style="font-style:normal">Altro</em></button></div></nav>
 <div id="toast" role="status" hidden></div>
+<dialog id="dlg"><h1 id="dt" style="font-size:22px"></h1><p id="dp" class="soft"></p><div class="due clima" id="dc" style="margin:0"><button id="dno">Annulla</button><button id="dsi" class="si">Conferma</button></div></dialog>
+<svg hidden style="display:none"><defs>
+<symbol id="i-casa" viewBox="0 0 26 26"><path d="M4 12l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7h-6v7H5a1 1 0 0 1-1-1z"/></symbol><symbol id="i-temp" viewBox="0 0 26 26"><path d="M10 15V6a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0zM13 10v9"/></symbol><symbol id="i-tv" viewBox="0 0 26 26"><path d="M4 6h18v12H4zM9 22h8"/></symbol><symbol id="i-onde" viewBox="0 0 26 26"><path d="M3 9c3-3 5-3 7 0s4 3 6 0 4-3 7 0M3 17c3-3 5-3 7 0s4 3 6 0 4-3 7 0"/></symbol>
+<symbol id="i-cancello" viewBox="0 0 26 26"><path d="M4 23V6l9-3 9 3v17M4 11h18M4 19h18M8.500 5v18M13 3v20M17.500 5v18"/></symbol><symbol id="i-fulmine" viewBox="0 0 26 26"><path d="M14 3L6 15h6l-1 8 9-13h-6z"/></symbol><symbol id="i-sole" viewBox="0 0 26 26"><circle cx="13" cy="13" r="4.500"/><path d="M13 3v2M13 21v2M3 13h2M21 13h2M6 6l1.400 1.400M18.600 18.600L20 20M20 6l-1.400 1.400M7.400 18.600L6 20"/></symbol>
+<symbol id="i-presa" viewBox="0 0 26 26"><path d="M9 3v6M17 3v6M6 9h14v3a7 7 0 0 1-14 0zM13 19v4"/></symbol><symbol id="i-luce" viewBox="0 0 26 26"><path d="M9.500 18a7 7 0 1 1 7 0v1h-7zM10.500 23h5"/></symbol><symbol id="i-power" viewBox="0 0 26 26"><path d="M13 4v9M7.500 7.500a8 8 0 1 0 11 0"/></symbol><symbol id="i-muto" viewBox="0 0 26 26"><path d="M4 10v6h4l6 5V5L8 10zM18 10l5 6M23 10l-5 6"/></symbol><symbol id="i-piu" viewBox="0 0 26 26"><path d="M13 5v16M5 13h16"/></symbol><symbol id="i-meno" viewBox="0 0 26 26"><path d="M5 13h16"/></symbol>
+<symbol id="i-fuoco" viewBox="0 0 26 26"><path d="M13 3c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2.500-6.500C11 10 12 11 12 13c1.500-2 2-6 1-10z"/></symbol><symbol id="i-fiocco" viewBox="0 0 26 26"><path d="M13 3v20M4.300 8l17.400 10M21.700 8L4.300 18M10 4.500l3 2.500 3-2.500M10 21.500l3-2.500 3 2.500"/></symbol><symbol id="i-goccia" viewBox="0 0 26 26"><path d="M13 3c4 5 7 8 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12z"/></symbol>
+</defs></svg>
 <script>
 {
 /* Nessun dato personale in questa pagina: link e riconoscimento restano solo nel telefono. */
@@ -70,7 +93,8 @@ const leggiLink = t => { const m = /^(https:\/\/script\.google\.com\/macros\/(?:
 let D = null, fino = 0, leggo = false, occupato = false, tt;
 const K = { daikin: { modo: 1, gradi: 21, min: 18, max: 30 }, baxi: { modo: 1, gradi: 20, min: 16, max: 30 } };
 let L = leggiLink(mem.get(KL)), token = mem.get(KT), h = null, busy = false;
-const msg = t => { $('msg').textContent = t; };
+const msg = t => { $('msg').textContent = t; $('errore').textContent = token ? '' : t; };
+const ic = n => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#i-' + n); s.append(u); s.setAttribute('aria-hidden', 'true'); return s; };
 /* una sola richiesta, mai ripetuta da sola */
 async function api(q) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), 30000);
@@ -80,11 +104,18 @@ async function api(q) {
   if (!j.ok) throw new Error(j.errore || 'Errore');
   return j.dati;
 }
+let pagina = 'casa';
+function vai(p) {
+  pagina = p; for (const s of document.querySelectorAll('[data-p]')) s.hidden = s.dataset.p !== p;
+  for (const b of document.querySelectorAll('[data-n]')) b.dataset.n === p ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
+  $('chi').textContent = p === 'casa' ? (mem.get(KN) ? 'Ciao, ' + mem.get(KN) : 'Casa') : !D ? '' : p === 'clima' ? 'Clima' : p === 'tv' ? D.tv.nome : D.mare.nome; scrollTo(0, 0);
+}
 function vista(t) {
   const dentro = !!(L && token);
-  $('flink').hidden = !!L; $('fpin').hidden = !L || dentro; $('gate').hidden = $('casa').hidden = !dentro; document.body.classList.toggle('fuori', !dentro);
+  $('flink').hidden = !!L; $('fpin').hidden = !L || dentro; $('casa').hidden = $('nav').hidden = !dentro;
   $('inst').hidden = !dentro || matchMedia('(display-mode: standalone)').matches || !!navigator.standalone;
-  $('chi').textContent = dentro && mem.get(KN) ? 'Ciao, ' + mem.get(KN) : 'Casa'; msg(t ?? (dentro ? DICA : '')); if (dentro) sveglia();
+  $('oggi').textContent = new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, x => x.toUpperCase());
+  if (dentro) vai(pagina); else $('chi').textContent = 'Casa'; msg(t ?? (dentro ? DICA : '')); if (dentro) sveglia();
 }
 $('flink').onsubmit = e => { e.preventDefault(); const t = $('link').value.trim(), x = leggiLink(t); if (!x) return msg('Link non valido: copialo tutto, compresa la parte dopo ?k='); L = x; mem.set(KL, x.base + '?k=' + x.chiave); vista(); };
 $('altro').onclick = () => { L = null; $('link').value = ''; vista(); };
@@ -94,7 +125,7 @@ $('fpin').onsubmit = async e => {
   catch (err) { msg(err.message === 'RETE' ? 'Collegamento non riuscito: controlla internet e riprova.' : err.message); }
   $('pin').value = ''; $('entra').disabled = false;
 };
-const via = t => { token = null; D = null; $('tutto').hidden = true; mem.set(KT, null); mem.set(KN, null); vista(t); };
+const via = t => { token = null; D = null; tutto(true); mem.set(KT, null); mem.set(KN, null); vista(t); };
 $('esci').onclick = () => { api({ f: 'esci', token }).catch(() => {}); via('Telefono dimenticato: servirà di nuovo il PIN.'); };
 const g = $('gate');
 const invia = async () => {
@@ -112,34 +143,55 @@ const toast = t => { $('toast').textContent = t; $('toast').hidden = false; clea
 const num = (x, d = 0) => x.toLocaleString('it-IT', { minimumFractionDigits: d, maximumFractionDigits: d });
 const watt = w => w === null ? 'Non in linea' : Math.abs(w) >= 1000 ? num(w / 1000, 1) + ' kW' : num(w) + ' W';
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
-const riga = (nome, sotto, destra) => { const r = el('div', 'row'), s = el('div'); s.append(el('h3', '', nome)); if (sotto) s.append(el('small', '', sotto)); r.append(s, destra); return r; };
+const tutto = v => { for (const e of document.querySelectorAll('.tutto')) e.hidden = v; };
+const ico = n => { const s = el('span', 'ico'); s.append(ic(n)); return s; };
+const testo = (tag, a, b) => { const p = el('span'); p.append(el(tag, '', a), el('small', '', b)); return p; };
+const misura = (n, valore, nome) => { const t = el('div', 'tile'); t.append(ico(n), testo('strong', valore, nome)); return t; };
 const onoff = v => v === null ? 'Non in linea' : v ? 'Acceso' : 'Spento';
-function climaVista(k) { $(k + '-t').textContent = K[k].gradi + '°'; for (const b of document.querySelectorAll('[data-m][data-k=' + k + ']')) b.setAttribute('aria-pressed', String(+b.dataset.m === K[k].modo)); }
+const KW = v => v === null ? '–' : watt(v);
+/* scheda del climatizzatore: costruita una volta, poi aggiornata */
+const ARCO = 377;
+function creaClima(k) {
+  const c = el('div', 'card clima'); c.id = k + '-c';
+  c.innerHTML = '<h3></h3><p class="stato"></p><div class="dial"><svg viewBox="0 -7 236 197" aria-hidden="true"><path class="g" d="M45 172A100 100 0 1 1 191 172" /><path class="v" d="M45 172A100 100 0 1 1 191 172" pathLength="377" stroke-dasharray="377"/></svg><output></output></div>';
+  const pm = el('div', 'pm'), seg = el('div', 'seg'), due = el('div', 'due');
+  for (const [g, n, a] of [[-1, 'meno', 'Meno un grado'], [1, 'piu', 'Più un grado']]) { const b = el('button', 'tondo'); b.dataset.k = k; b.dataset.g = g; b.setAttribute('aria-label', a); b.append(ic(n)); pm.append(b); }
+  for (const [m, n, a] of [[1, 'fuoco', 'Caldo'], [0, 'fiocco', 'Freddo']]) { const b = el('button'); b.dataset.k = k; b.dataset.m = m; b.append(ic(n), a); seg.append(b); }
+  for (const [x, a, s] of [['off', 'Spegni', ''], ['on', 'Accendi', 'si']]) { const b = el('button', s, a); b.dataset.d = k; b.dataset.c = x; due.append(b); }
+  c.append(pm, seg, due); $('k-' + k).append(c);
+}
+creaClima('daikin'); creaClima('baxi');
+function climaVista(k) {
+  const s = K[k], c = $(k + '-c'); c.classList.toggle('f', s.modo === 0); c.querySelector('output').textContent = s.gradi + '°';
+  c.querySelector('.v').style.strokeDashoffset = ARCO * (1 - Math.max(.02, (s.gradi - s.min) / (s.max - s.min)));
+  for (const b of c.querySelectorAll('[data-m]')) b.setAttribute('aria-pressed', String(+b.dataset.m === s.modo));
+}
 function clima(c) {
-  const k = c.d, s = K[k]; $(k + '-n').textContent = c.nome; s.min = c.min; s.max = c.max;
-  $(k + '-s').textContent = !c.linea ? 'Telecomando non in linea' : c.acceso === null ? 'Ultimo comando non disponibile' : 'Ultimo comando: ' + (c.acceso ? 'acceso, ' + (['freddo', 'caldo'][c.modo] || 'altro modo') + ' ' + c.t + '°' : 'spento');
+  const k = c.d, s = K[k], e = $(k + '-c'); e.querySelector('h3').textContent = c.nome; s.min = c.min; s.max = c.max;
+  e.querySelector('.stato').textContent = !c.linea ? 'Telecomando non in linea' : c.acceso === null ? 'Ultimo comando non disponibile' : 'Ultimo comando: ' + (c.acceso ? 'acceso, ' + (['freddo', 'caldo'][c.modo] || 'altro modo') + ' ' + c.t + '°' : 'spento');
   if (!s.scelto) { if (c.t >= c.min && c.t <= c.max) s.gradi = c.t; if (c.modo === 0 || c.modo === 1) s.modo = c.modo; }
-  for (const b of document.querySelectorAll('[data-d=' + k + ']')) b.disabled = !c.linea;
+  for (const b of e.querySelectorAll('[data-d]')) b.disabled = !c.linea;
+  e.querySelector('[data-c=on]').textContent = c.acceso ? 'Invia' : 'Accendi';
   climaVista(k);
 }
 function disegna() {
-  $('en').replaceChildren(...D.energia.map(([n, w]) => riga(n, '', el('b', '', watt(w)))));
+  const [n, w] = D.energia[0], via2 = /versat/i.test(n); $('en').className = 'card en' + (via2 ? ' via' : ''); $('en').replaceChildren(ico(via2 ? 'sole' : 'fulmine'), testo('b', KW(w), n));
   $('luci').replaceChildren(...D.luci.map(x => {
-    let b;
-    if (x.ir) { b = el('button', '', 'Accendi / spegni'); b.dataset.c = 'accendi'; }
-    else { b = el('button', 'sw'); b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', String(x.acceso === true)); b.setAttribute('aria-label', x.nome); b.disabled = x.acceso === null; b.dataset.c = x.acceso ? 'off' : 'on'; }
-    b.dataset.d = x.d; if (occupato) b.disabled = true;
-    return riga(x.nome, x.ir ? 'Stato non leggibile' : onoff(x.acceso) + (x.acceso && x.watt !== null ? ', ' + watt(x.watt) : ''), b);
+    const b = el('button', 'tile' + (x.acceso ? ' on' : '')), r = el('span', 'r'); b.dataset.d = x.d; b.dataset.c = x.ir ? 'accendi' : x.acceso ? 'off' : 'on'; b.disabled = occupato || (!x.ir && x.acceso === null);
+    r.append(ico(x.ir ? 'luce' : 'presa'), x.ir ? ic('power') : el('span', 'pill', x.acceso === null ? '–' : x.acceso ? 'ON' : 'OFF')); if (!x.ir) b.setAttribute('aria-pressed', String(x.acceso === true));
+    b.append(r, testo('b', x.nome, x.ir ? 'Tocca per accendere o spegnere' : onoff(x.acceso) + (x.acceso && x.watt !== null ? ', ' + watt(x.watt) : ''))); return b;
   }));
-  $('temp').textContent = D.aria.t === null ? 'Non in linea' : num(D.aria.t, 1) + ' °C'; $('umid').textContent = D.aria.u === null ? '' : 'in casa, umidità ' + D.aria.u + '%';
-  clima(D.clima); const a = D.mare; $('mn').textContent = a.nome; $('mt').textContent = a.t === null ? 'Non in linea' : num(a.t, 1) + ' °C';
-  $('mu').textContent = (a.u === null ? '' : 'Umidità ' + a.u + '%, ') + 'consumo ' + watt(a.watt).toLowerCase().replace('kw', 'kW').replace(/ w$/, ' W'); clima(a.clima); $('tn').textContent = D.tv.nome;
-  $('contr').replaceChildren(...D.controllo.map(([n, v, w]) => riga(n, v && w !== null ? 'Consumo ' + watt(w) : '', el('b', '', v === null ? 'Non in linea' : v ? 'ON' : 'OFF'))));
+  $('contr').replaceChildren(...D.controllo.map(([n, v, w]) => { const r = el('div'), p = el('p'); p.append(el('b', '', n), el('small', '', v === null ? 'Non in linea' : v ? 'Consumo ' + KW(w) : 'Nessun consumo')); r.append(ico(/clima|camino/i.test(n) ? 'fuoco' : 'temp'), p, el('span', 'pill', v === null ? '–' : v ? 'ON' : 'OFF')); return r; }));
+  const gr = t => t === null ? '–' : num(t, 1) + '°', um = u => u === null ? '–' : u + '%', a = D.mare;
+  $('aria').replaceChildren(misura('temp', gr(D.aria.t), 'In casa'), misura('goccia', um(D.aria.u), 'Umidità')); clima(D.clima);
+  const e = el('div', 'card en'); e.style.cssText = 'margin:0;grid-column:1/-1'; e.append(ico('fulmine'), testo('b', KW(a.watt), 'Consumo adesso'));
+  $('mare').replaceChildren(misura('temp', gr(a.t), 'Temperatura'), misura('goccia', um(a.u), 'Umidità'), e); clima(a.clima);
+  $('nm').textContent = a.nome.split(' ').pop().replace(/^./, x => x.toUpperCase());
 }
 async function aggiorna() {
   if (leggo || occupato || !token) return; leggo = true; const t = token;
-  try { const n = await api({ f: 'c_leggi', token }); if (t === token && !occupato) { D = n; disegna(); $('tutto').hidden = false; $('att').hidden = true; } }
-  catch (e) { if (t === token) { if (e.message === 'SESSIONE') via('Inserisci di nuovo il PIN.'); else { $('attmsg').textContent = (e.message === 'RETE' ? 'Collegamento non riuscito.' : e.message) + (D ? ' I dati qui sotto possono essere vecchi.' : ' Il cancello funziona comunque.'); $('att').hidden = false; } } }
+  try { const n = await api({ f: 'c_leggi', token }); if (t === token && !occupato) { const primo = !D; D = n; disegna(); tutto(false); $('att').hidden = true; if (primo && pagina !== 'casa') vai(pagina); } }
+  catch (e) { if (t === token) { if (e.message === 'SESSIONE') via('Inserisci di nuovo il PIN.'); else { $('attmsg').textContent = (e.message === 'RETE' ? 'Collegamento non riuscito.' : e.message) + (D ? ' I dati mostrati possono essere vecchi.' : ' Il cancello funziona comunque.'); $('att').hidden = false; } } }
   leggo = false;
 }
 /* rilegge ogni 30 secondi, si ferma dopo 3 minuti senza tocchi */
@@ -147,12 +199,15 @@ function sveglia() { const era = Date.now() > fino; fino = Date.now() + 180000; 
 setInterval(() => { if (!document.hidden && Date.now() < fino) aggiorna(); }, 30000);
 document.addEventListener('pointerdown', () => { if (token && D) sveglia(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && token) { fino = 0; sveglia(); } });
+$('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) vai(b.dataset.n); });
+function chiedi(t, p) { $('dt').textContent = t; $('dp').textContent = p; $('dc').classList.toggle('f', K.baxi.modo === 0); $('dlg').showModal(); return new Promise(r => { const via = v => { $('dlg').close(); r(v); }; $('dsi').onclick = () => via(true); $('dno').onclick = () => via(false); $('dlg').oncancel = () => r(false); }); }
 $('casa').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; const { d, c, m, k, g: passo } = b.dataset;
   if (m) { K[k].modo = +m; K[k].scelto = true; return climaVista(k); }
   if (passo) { K[k].gradi = Math.max(K[k].min, Math.min(K[k].max, K[k].gradi + +passo)); K[k].scelto = true; return climaVista(k); }
   if (!d || occupato) return;
-  if (d === 'baxi' && !confirm(D.mare.nome + ': ' + (c === 'on' ? 'accendere ' + (K.baxi.modo ? 'caldo' : 'freddo') + ' a ' + K.baxi.gradi + '°?' : 'spegnere il climatizzatore?'))) return;
+  if (d === 'baxi' && !await chiedi(c === 'on' ? 'Accendere ' + (K.baxi.modo ? 'caldo' : 'freddo') + ' a ' + K.baxi.gradi + '°?' : 'Spegnere il climatizzatore?', D.mare.nome + ', ' + D.mare.clima.nome)) return;
+  if (occupato || !token) return;
   occupato = true; const tutti = [...document.querySelectorAll('[data-d]')], era = tutti.map(x => x.disabled); tutti.forEach(x => { x.disabled = true; }); toast('Invio…');
   const q = { f: 'c_comando', token, d, c }; if (K[d]) { q.m = K[d].modo; q.t = K[d].gradi; }
   let fatto = false;
