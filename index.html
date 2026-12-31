@@ -43,15 +43,20 @@ summary{padding:12px 0;cursor:pointer;font-weight:600}.piano{border:0;font-weigh
 <section class="sun"><h2>Energia adesso</h2><div id="en"></div></section>
 <section><h2>Luci e prese</h2><div id="luci"></div></section>
 <section class="sky"><h2>Clima</h2><p class="big" id="temp"></p><small id="umid"></small>
-<div class="row"><h3 id="cn"></h3><small id="cs"></small>
-<div class="btns"><button data-m="1">Caldo</button><button data-m="0">Freddo</button></div>
-<div class="btns"><button data-g="-1" aria-label="Meno un grado">−</button><output id="ct"></output><button data-g="1" aria-label="Più un grado">+</button></div>
+<div class="row"><h3 id="daikin-n"></h3><small id="daikin-s"></small>
+<div class="btns"><button data-k="daikin" data-m="1">Caldo</button><button data-k="daikin" data-m="0">Freddo</button></div>
+<div class="btns"><button data-k="daikin" data-g="-1" aria-label="Meno un grado">−</button><output id="daikin-t"></output><button data-k="daikin" data-g="1" aria-label="Più un grado">+</button></div>
 <div class="btns"><button data-d="daikin" data-c="on">Accendi / invia</button><button data-d="daikin" data-c="off">Spegni</button></div></div></section>
 <section><h2 id="tn"></h2><small>Comando a infrarossi: lo stato non si può leggere.</small>
 <div class="btns"><button data-d="tv" data-c="accendi">Accendi / spegni</button><button data-d="tv" data-c="volmeno" aria-label="Volume giù">Vol −</button><button data-d="tv" data-c="volpiu" aria-label="Volume su">Vol +</button><button data-d="tv" data-c="muto">Muto</button></div>
 <details><summary>Altri tasti</summary><div class="btns"><button data-d="tv" data-c="canmeno">Can −</button><button data-d="tv" data-c="canpiu">Can +</button><button data-d="tv" data-c="home">Home</button><button data-d="tv" data-c="indietro">Indietro</button></div>
 <div class="btns"><button data-d="tv" data-c="sinistra" aria-label="Sinistra">←</button><button data-d="tv" data-c="su" aria-label="Su">↑</button><button data-d="tv" data-c="giu" aria-label="Giù">↓</button><button data-d="tv" data-c="destra" aria-label="Destra">→</button><button data-d="tv" data-c="ok">OK</button></div></details></section>
 <section><h2>Solo controllo</h2><small>Da qui non si possono spegnere, per sicurezza.</small><div id="contr" style="margin-top:8px"></div></section>
+<section class="sky" id="mare"><h2 id="mn"></h2><p class="big" id="mt"></p><small id="mu"></small>
+<div class="row"><h3 id="baxi-n"></h3><small id="baxi-s"></small>
+<div class="btns"><button data-k="baxi" data-m="1">Caldo</button><button data-k="baxi" data-m="0">Freddo</button></div>
+<div class="btns"><button data-k="baxi" data-g="-1" aria-label="Meno un grado">−</button><output id="baxi-t"></output><button data-k="baxi" data-g="1" aria-label="Più un grado">+</button></div>
+<div class="btns"><button data-d="baxi" data-c="on">Accendi / invia</button><button data-d="baxi" data-c="off">Spegni</button></div></div></section>
 </div>
 <section style="border-top:1px solid var(--line)"><small id="inst" hidden>Per avere l'icona: tre puntini in alto, poi "Installa".</small><button class="piano" id="esci">Dimentica questo telefono</button></section>
 </main>
@@ -62,7 +67,8 @@ summary{padding:12px 0;cursor:pointer;font-weight:600}.piano{border:0;font-weigh
 const $ = i => document.getElementById(i), KL = 'link-allarme', KT = 'casa-token', KN = 'casa-nome', DICA = 'Tieni premuto un secondo';
 const mem = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
 const leggiLink = t => { const m = /^(https:\/\/script\.google\.com\/macros\/(?:u\/\d+\/)?s\/[\w-]+\/exec)\?k=([A-Za-z0-9]{32})(?:&p=casa)?$/.exec(t || ''); return m && { base: m[1], chiave: m[2] }; };
-let D = null, modo = 1, gradi = 21, fino = 0, leggo = false, occupato = false, scelto = false, tt;
+let D = null, fino = 0, leggo = false, occupato = false, tt;
+const K = { daikin: { modo: 1, gradi: 21, min: 18, max: 30 }, baxi: { modo: 1, gradi: 20, min: 16, max: 30 } };
 let L = leggiLink(mem.get(KL)), token = mem.get(KT), h = null, busy = false;
 const msg = t => { $('msg').textContent = t; };
 /* una sola richiesta, mai ripetuta da sola */
@@ -108,7 +114,14 @@ const watt = w => w === null ? 'Non in linea' : Math.abs(w) >= 1000 ? num(w / 10
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
 const riga = (nome, sotto, destra) => { const r = el('div', 'row'), s = el('div'); s.append(el('h3', '', nome)); if (sotto) s.append(el('small', '', sotto)); r.append(s, destra); return r; };
 const onoff = v => v === null ? 'Non in linea' : v ? 'Acceso' : 'Spento';
-function climaVista() { $('ct').textContent = gradi + '°'; for (const b of document.querySelectorAll('[data-m]')) b.setAttribute('aria-pressed', String(+b.dataset.m === modo)); }
+function climaVista(k) { $(k + '-t').textContent = K[k].gradi + '°'; for (const b of document.querySelectorAll('[data-m][data-k=' + k + ']')) b.setAttribute('aria-pressed', String(+b.dataset.m === K[k].modo)); }
+function clima(c) {
+  const k = c.d, s = K[k]; $(k + '-n').textContent = c.nome; s.min = c.min; s.max = c.max;
+  $(k + '-s').textContent = !c.linea ? 'Telecomando non in linea' : c.acceso === null ? 'Ultimo comando non disponibile' : 'Ultimo comando: ' + (c.acceso ? 'acceso, ' + (['freddo', 'caldo'][c.modo] || 'altro modo') + ' ' + c.t + '°' : 'spento');
+  if (!s.scelto) { if (c.t >= c.min && c.t <= c.max) s.gradi = c.t; if (c.modo === 0 || c.modo === 1) s.modo = c.modo; }
+  for (const b of document.querySelectorAll('[data-d=' + k + ']')) b.disabled = !c.linea;
+  climaVista(k);
+}
 function disegna() {
   $('en').replaceChildren(...D.energia.map(([n, w]) => riga(n, '', el('b', '', watt(w)))));
   $('luci').replaceChildren(...D.luci.map(x => {
@@ -119,9 +132,8 @@ function disegna() {
     return riga(x.nome, x.ir ? 'Stato non leggibile' : onoff(x.acceso) + (x.acceso && x.watt !== null ? ', ' + watt(x.watt) : ''), b);
   }));
   $('temp').textContent = D.aria.t === null ? 'Non in linea' : num(D.aria.t, 1) + ' °C'; $('umid').textContent = D.aria.u === null ? '' : 'in casa, umidità ' + D.aria.u + '%';
-  const c = D.clima; $('cn').textContent = c.nome; $('cs').textContent = c.acceso === null ? 'Ultimo comando non disponibile' : 'Ultimo comando: ' + (c.acceso ? 'acceso, ' + (['freddo', 'caldo'][c.modo] || 'altro modo') + ' ' + c.t + '°' : 'spento');
-  if (!scelto) { if (c.t >= 18 && c.t <= 30) gradi = c.t; if (c.modo === 0 || c.modo === 1) modo = c.modo; }
-  climaVista(); $('tn').textContent = D.tv.nome;
+  clima(D.clima); const a = D.mare; $('mn').textContent = a.nome; $('mt').textContent = a.t === null ? 'Non in linea' : num(a.t, 1) + ' °C';
+  $('mu').textContent = (a.u === null ? '' : 'Umidità ' + a.u + '%, ') + 'consumo ' + watt(a.watt).toLowerCase().replace('kw', 'kW').replace(/ w$/, ' W'); clima(a.clima); $('tn').textContent = D.tv.nome;
   $('contr').replaceChildren(...D.controllo.map(([n, v, w]) => riga(n, v && w !== null ? 'Consumo ' + watt(w) : '', el('b', '', v === null ? 'Non in linea' : v ? 'ON' : 'OFF'))));
 }
 async function aggiorna() {
@@ -136,17 +148,18 @@ setInterval(() => { if (!document.hidden && Date.now() < fino) aggiorna(); }, 30
 document.addEventListener('pointerdown', () => { if (token && D) sveglia(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && token) { fino = 0; sveglia(); } });
 $('casa').addEventListener('click', async e => {
-  const b = e.target.closest('button'); if (!b) return; const { d, c, m, g: passo } = b.dataset;
-  if (m) { modo = +m; scelto = true; return climaVista(); }
-  if (passo) { gradi = Math.max(18, Math.min(30, gradi + +passo)); scelto = true; return climaVista(); }
+  const b = e.target.closest('button'); if (!b) return; const { d, c, m, k, g: passo } = b.dataset;
+  if (m) { K[k].modo = +m; K[k].scelto = true; return climaVista(k); }
+  if (passo) { K[k].gradi = Math.max(K[k].min, Math.min(K[k].max, K[k].gradi + +passo)); K[k].scelto = true; return climaVista(k); }
   if (!d || occupato) return;
+  if (d === 'baxi' && !confirm(D.mare.nome + ': ' + (c === 'on' ? 'accendere ' + (K.baxi.modo ? 'caldo' : 'freddo') + ' a ' + K.baxi.gradi + '°?' : 'spegnere il climatizzatore?'))) return;
   occupato = true; const tutti = [...document.querySelectorAll('[data-d]')], era = tutti.map(x => x.disabled); tutti.forEach(x => { x.disabled = true; }); toast('Invio…');
-  const q = { f: 'c_comando', token, d, c }; if (d === 'daikin') { q.m = modo; q.t = gradi; }
+  const q = { f: 'c_comando', token, d, c }; if (K[d]) { q.m = K[d].modo; q.t = K[d].gradi; }
   let fatto = false;
   try { await api(q); fatto = true; toast('Comando inviato'); }
   catch (err) { if (err.message === 'SESSIONE') via('Inserisci di nuovo il PIN.'); else toast(err.message === 'RETE' ? 'Esito incerto: controlla prima di riprovare.' : err.message); }
   tutti.forEach((x, i) => { x.disabled = era[i]; }); occupato = false;
-  if (fatto && d === 'daikin') scelto = false;
+  if (fatto && K[d]) K[d].scelto = false;
   if (d !== 'tv') { await new Promise(r => setTimeout(r, 1500)); aggiorna(); }
 });
 vista();
