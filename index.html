@@ -5,42 +5,78 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#ffcc3e">
+<meta name="theme-color" content="#0b6b4f">
 <title>Casa</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icona-192.png">
 <link rel="apple-touch-icon" href="icona-192.png">
 <style>
-*{box-sizing:border-box}[hidden]{display:none}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#ffcc3e;color:#0b3d2e;font:18px/1.45 system-ui,Roboto,sans-serif}
-main{width:min(420px,100%);padding:24px;text-align:center}img{width:120px;border-radius:26px}h1{font-size:28px;margin:12px 0}
-input,button{width:100%;min-height:56px;font:inherit;border-radius:12px;border:2px solid #0b3d2e;padding:10px 14px;margin-top:12px}
-input{background:#fff;color:#17202a}button{background:none;color:#0b3d2e;font-weight:600}button.p{background:#0b3d2e;color:#fff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#0b6b4f;color:#fff;font:18px/1.45 system-ui,Roboto,sans-serif}
+main{max-width:480px;min-height:100vh;margin:auto;padding:24px 20px;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center}
+h1{font-size:34px;margin:0}p{margin:0}#msg{min-height:52px}form{display:grid;gap:14px}
+input,button{font:inherit;width:100%;min-height:60px;border-radius:14px;border:0;padding:10px 16px;background:#fff;color:#0b6b4f}
+button{font-weight:600;cursor:pointer}button:disabled{opacity:.5}#pin{text-align:center;font-size:26px;letter-spacing:.3em}
+#gate{position:relative;overflow:hidden;min-height:200px;border-radius:22px;font-size:32px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+#gate i{position:absolute;inset:0;background:#a9dcc8;transform:scaleX(0);transform-origin:left}#gate.hold i{transform:scaleX(1);transition:transform 1s linear}#gate span{position:relative}
+.piano{background:none;color:#fff;min-height:48px;font-weight:400;font-size:16px;text-decoration:underline}:focus-visible{outline:4px solid #ffcc3e;outline-offset:3px}
 </style>
 </head>
 <body>
 <main>
-<img src="icona-192.png" alt="">
-<form id="primo" hidden><h1>Prima apertura</h1><label for="link">Incolla qui il tuo link personale</label><input id="link" type="url" autocomplete="off" required><button class="p">Salva</button></form>
-<div id="pronto" hidden><h1>Link salvato</h1><p>Ora aggiungi questa pagina alla schermata Home: tre puntini, poi "Aggiungi a schermata Home".</p><button class="p" id="apri">Apri Casa</button><button id="cambia">Cambia link</button></div>
+<h1 id="chi">Casa</h1>
+<form id="flink" hidden><label for="link">Incolla qui il tuo link personale</label><input id="link" type="url" autocomplete="off" required><button>Continua</button></form>
+<form id="fpin" hidden><label for="pin">Il tuo PIN, solo per questa volta</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" required><button id="entra">Entra</button><button type="button" class="piano" id="altro">Usa un altro link</button></form>
+<button id="gate" hidden><i></i><span>Apri cancello</span></button>
 <p id="msg" role="status"></p>
+<p id="inst" hidden>Per avere l'icona: tre puntini in alto, poi "Installa".</p>
+<button class="piano" id="esci" hidden>Dimentica questo telefono</button>
 </main>
 <script>
 {
-/* Nessun dato personale in questa pagina: il link resta solo nel telefono. */
-const $ = i => document.getElementById(i), K = 'link-allarme';
-const ok = t => /^https:\/\/script\.google\.com\/macros\/(u\/\d+\/)?s\/[\w-]+\/exec\?k=[A-Za-z0-9]{32}$/.test(t || '');
-let l = null; try { l = localStorage.getItem(K); } catch (e) {}
-const vista = () => { $('primo').hidden = ok(l); $('pronto').hidden = !ok(l); };
-const vai = () => location.replace(l + '&p=casa');
-$('primo').onsubmit = e => {
-  e.preventDefault(); const t = $('link').value.trim();
-  if (!ok(t)) { $('msg').textContent = 'Link non valido: copialo tutto, compresa la parte dopo ?k='; return; }
-  try { localStorage.setItem(K, t); l = t; $('msg').textContent = ''; vista(); } catch (err) { $('msg').textContent = 'Il telefono non permette di salvare il link.'; }
+/* Nessun dato personale in questa pagina: link e riconoscimento restano solo nel telefono. */
+const $ = i => document.getElementById(i), KL = 'link-allarme', KT = 'casa-token', KN = 'casa-nome', DICA = 'Tieni premuto un secondo';
+const mem = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
+const leggiLink = t => { const m = /^(https:\/\/script\.google\.com\/macros\/(?:u\/\d+\/)?s\/[\w-]+\/exec)\?k=([A-Za-z0-9]{32})(?:&p=casa)?$/.exec(t || ''); return m && { base: m[1], chiave: m[2] }; };
+let L = leggiLink(mem.get(KL)), token = mem.get(KT), h = null, busy = false;
+const msg = t => { $('msg').textContent = t; };
+/* una sola richiesta, mai ripetuta da sola */
+async function api(q) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 30000);
+  let j;
+  try { j = await (await fetch(L.base, { method: 'POST', body: JSON.stringify(q), signal: c.signal })).json(); }
+  catch (e) { throw new Error('RETE'); } finally { clearTimeout(t); }
+  if (!j.ok) throw new Error(j.errore || 'Errore');
+  return j.dati;
+}
+function vista(t) {
+  const dentro = !!(L && token);
+  $('flink').hidden = !!L; $('fpin').hidden = !L || dentro; $('gate').hidden = $('esci').hidden = !dentro;
+  $('inst').hidden = !dentro || matchMedia('(display-mode: standalone)').matches || !!navigator.standalone;
+  $('chi').textContent = dentro && mem.get(KN) ? 'Ciao, ' + mem.get(KN) : 'Casa'; msg(t ?? (dentro ? DICA : ''));
+}
+$('flink').onsubmit = e => { e.preventDefault(); const t = $('link').value.trim(), x = leggiLink(t); if (!x) return msg('Link non valido: copialo tutto, compresa la parte dopo ?k='); L = x; mem.set(KL, x.base + '?k=' + x.chiave); vista(); };
+$('altro').onclick = () => { L = null; $('link').value = ''; vista(); };
+$('fpin').onsubmit = async e => {
+  e.preventDefault(); $('entra').disabled = true; msg('Controllo…');
+  try { const u = await api({ f: 'entra', chiave: L.chiave, pin: $('pin').value }); token = u.token; mem.set(KT, token); mem.set(KN, u.nome); vista(); }
+  catch (err) { msg(err.message === 'RETE' ? 'Collegamento non riuscito: controlla internet e riprova.' : err.message); }
+  $('pin').value = ''; $('entra').disabled = false;
 };
-$('apri').onclick = vai;
-$('cambia').onclick = () => { try { localStorage.removeItem(K); } catch (e) {} l = null; $('link').value = ''; vista(); };
-if (ok(l) && (matchMedia('(display-mode: standalone)').matches || navigator.standalone)) vai(); else vista();
+const via = t => { token = null; mem.set(KT, null); mem.set(KN, null); vista(t); };
+$('esci').onclick = () => { api({ f: 'esci', token }).catch(() => {}); via('Telefono dimenticato: servirà di nuovo il PIN.'); };
+const g = $('gate');
+const invia = async () => {
+  h = null; busy = true; g.classList.remove('hold'); g.disabled = true; msg('Invio…');
+  try { await api({ f: 'cancello', token }); msg('Comando inviato'); }
+  catch (e) { if (e.message === 'SESSIONE') { busy = false; g.disabled = false; return via('Inserisci di nuovo il PIN.'); } msg(e.message === 'RETE' ? 'Esito incerto: guarda il cancello prima di riprovare.' : e.message); }
+  setTimeout(() => { busy = false; g.disabled = false; }, 5000);
+};
+const giu = () => { if (h || busy || !token) return; msg(DICA); g.classList.add('hold'); h = setTimeout(invia, 1000); };
+const su = () => { if (!h) return; clearTimeout(h); h = null; g.classList.remove('hold'); msg('Non inviato: tieni premuto un secondo'); };
+g.addEventListener('pointerdown', giu); for (const x of ['pointerup', 'pointerleave', 'pointercancel', 'blur']) g.addEventListener(x, su);
+g.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); giu(); } }); g.addEventListener('keyup', su); g.addEventListener('contextmenu', e => e.preventDefault());
+vista();
 }
 </script>
 </body>
