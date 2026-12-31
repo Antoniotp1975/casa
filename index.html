@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#eaf0ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1517" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#111213">
 <title>Casa</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icona-192.png">
@@ -48,6 +47,22 @@ nav button{display:grid;justify-items:center;gap:3px;font-size:13px;color:var(--
 #toast{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));max-width:488px;margin:auto;background:#13242a;color:#fff;padding:14px 18px;border-radius:18px;text-align:center;border:1px solid #ffffff30}
 dialog{border:0;border-radius:26px;padding:24px;width:min(400px,88vw);background:var(--card);color:var(--ink)}dialog::backdrop{background:#0009}dialog p{margin:8px 0 20px}
 #att{margin-top:12px}
+
+/* ---- tema scuro arancio ---- */
+:root,:root[data-theme]{color-scheme:dark;--bg:#111213;--card:linear-gradient(160deg,#212325,#17181a);--ink:#f5f3f1;--soft:#a9a6a2;--line:#2d3033;--well:#0f1011;--sun:#ff9a2e;--green:#ff7a2f;--caldo:#ff8a2b;--freddo:#4fb8ff;--fuoco:linear-gradient(135deg,#ff6a2b,#ffb02e)}
+body{background:radial-gradient(90% 420px at 50% -80px,#2c2119,transparent) no-repeat,var(--bg);min-height:100vh}
+.card,.tile,#gate{border:1px solid #303337;box-shadow:0 10px 24px #0006}h2{color:var(--soft);font-size:16px}
+.ico,.tondo,#gate .ico{background:#0f1011;color:var(--sun);border-radius:16px}.tondo{border-radius:50%;border:1px solid #303337}
+#gate{background:var(--card);color:var(--ink)}#gate i{background:var(--fuoco)}#gate small{color:var(--soft)}#gate .ico{background:var(--fuoco);color:#17120d;box-shadow:0 0 26px #ff7a2f66}#gate.hold b,#gate.hold small{color:#17120d}#gate.hold .ico{background:#17120d;color:#ffb02e}
+.en,.en.via{background:var(--card);color:var(--ink)}.en .ico,.en.via .ico{background:#0f1011;color:var(--sun)}.en b{color:var(--sun)}.en.via b,.en.via .ico{color:#5fd39a}.en small{color:var(--soft)}
+.tile.on{background:var(--fuoco);color:#17120d;border-color:#ffb02e;box-shadow:0 0 30px #ff7a2f55}.tile.on small{color:#3a2203}.tile.on .ico{background:#17120d}.on .pill{background:#17120d}.tile strong{color:var(--sun)}
+.big,.due .si{background:var(--fuoco);color:#17120d}.clima.f .si{background:var(--freddo)}.due button{border:1px solid #303337}.seg [aria-pressed=true]{background:#2a2d30}
+.dial{width:256px;height:256px;margin:12px auto -62px}.dial svg{display:none}
+.dial::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 225deg,var(--c) calc(var(--p)*270deg),#34373b 0 270deg,transparent 0);-webkit-mask:repeating-conic-gradient(from 225deg,#000 0 2.400deg,#0000 0 6deg),radial-gradient(#0000 calc(50% - 1px),#000 0);-webkit-mask:repeating-conic-gradient(from 225deg,#000 0 2.400deg,#0000 0 6deg),radial-gradient(closest-side,#0000 85%,#000 86%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.dial output{inset:44px;border-radius:50%;padding-left:10px;font-size:54px;border:14px solid var(--c);background:#131415;box-shadow:0 0 34px color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 20px #000}
+.pm{max-width:290px;position:relative}.pad,.bil{border:1px solid #303337}.pad .ok{background:var(--fuoco);color:#17120d}.pad svg,.bil svg{color:var(--sun)}.pow{background:#d3222e;color:#fff}
+nav{background:#17181a;border-color:#2d3033}nav [aria-current]{color:var(--sun)}nav [aria-current] span{background:#ff7a2f26;color:var(--sun);box-shadow:0 0 22px #ff7a2f55}
+form input{background:#0f1011}#toast{background:#26292c}dialog{background:#1c1e20;border:1px solid #303337}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -163,6 +178,7 @@ function creaClima(k) {
 creaClima('daikin'); creaClima('baxi');
 function climaVista(k) {
   const s = K[k], c = $(k + '-c'); c.classList.toggle('f', s.modo === 0); c.querySelector('output').textContent = s.gradi + '°';
+  c.style.setProperty('--p', Math.max(.02, (s.gradi - s.min) / (s.max - s.min)));
   c.querySelector('.v').style.strokeDashoffset = ARCO * (1 - Math.max(.02, (s.gradi - s.min) / (s.max - s.min)));
   for (const b of c.querySelectorAll('[data-m]')) b.setAttribute('aria-pressed', String(+b.dataset.m === s.modo));
 }
